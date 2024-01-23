@@ -29,11 +29,11 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build modules modules_in
 
 cp build/arch/arm64/boot/Image.gz /path/to/manual-test/
 
-(mkdir build/dtbs; cd build/arch/arm64/boot/dts; cp */*.dtb ../../../../dtbs)
+(mkdir build/dtbs; cd build/arch/arm64/boot/dts; cp --parent */*.dtb ../../../../dtbs)
 (cd build; tar cfJ ../dtbs.tar.xz dtbs)
 cp dtbs.tar.xz /path/to/repo/
 
-(cd build; tar cfJ ../modules.tar.xz modules)
+(cd build/modules/; tar cfJ ../modules.tar.xz ./)
 cp modules.tar.xz /path/to/repo/
 
 rm -fr build/modules modules.tar.xz build/dtbs dtbs.tar.xz
