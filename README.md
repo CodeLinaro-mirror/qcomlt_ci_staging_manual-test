@@ -16,7 +16,7 @@ Create a branch name with your username:
 
 git clone https://git.codelinaro.org/linaro/qcomlt/ci/staging/manual-test
 cd manual-test
-git checkout origin/master -b myusername/test-vx.x.x
+git checkout origin/clo/main -b myusername/test-vx.x.x
 ```
 
 ```
