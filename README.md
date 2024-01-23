@@ -43,6 +43,7 @@ then:
 
 ```
 cd /path/to/manual-test/
+git add Image.gz dtbs.tar.xz modules.tar.xz
 git commit -a -s -m "Test Kernel build"
 git push origin myusername/test-vx.x.x
 ```
