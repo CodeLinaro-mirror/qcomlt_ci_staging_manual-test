@@ -1,0 +1,19 @@
+workflow:
+  name: 'Linux Manual Pipeline for: $CI_COMMIT_REF_NAME'
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+    - when: never
+
+stages:
+  - test
+
+test:
+  stage: test
+  variables:
+    KERNEL_VERSION: "${CI_COMMIT_REF_NAME}"
+    KERNEL_IMAGE_URL: "${CI_PROJECT_URL}/-/raw/${CI_COMMIT_REF_NAME}/Image.gz"
+    KERNEL_DTBS_URL: "${CI_PROJECT_URL}/-/raw/${CI_COMMIT_REF_NAME}/dtbs.tar.xz"
+    KERNEL_MODULES_URL: "${CI_PROJECT_URL}/-/raw/${CI_COMMIT_REF_NAME}/modules.tar.xz"
+  trigger: 
+    project: linaro/qcomlt/ci/staging/cdba-tester
+    strategy: depend
