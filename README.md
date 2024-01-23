@@ -48,4 +48,13 @@ git commit -a -s -m "Test Kernel build"
 git push origin myusername/test-vx.x.x
 ```
 
-When test has finished, you can delete the branch or continue pushing over it.
+or with GIT LFS:
+```
+git lfs track Image.gz dtbs.tar.xz modules.tar.xz
+git add .gitattributes
+git add Image.gz dtbs.tar.xz modules.tar.xz
+git commit -a -s -m "Test Kernel build"
+git push origin myusername/test-vx.x.x
+```
+
+When test has finished, you can delete the branch or continue pushing over it. Rebasing/force push is allowed.
