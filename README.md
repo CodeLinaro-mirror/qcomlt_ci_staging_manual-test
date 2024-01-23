@@ -33,7 +33,7 @@ cp build/arch/arm64/boot/Image.gz /path/to/manual-test/
 (cd build; tar cfJ ../dtbs.tar.xz dtbs)
 cp dtbs.tar.xz /path/to/repo/
 
-(cd build/modules/; tar cfJ ../modules.tar.xz ./)
+(cd build/modules/; tar cfJ ../../modules.tar.xz ./)
 cp modules.tar.xz /path/to/repo/
 
 rm -fr build/modules modules.tar.xz build/dtbs dtbs.tar.xz
