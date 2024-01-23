@@ -4,7 +4,7 @@
 
 ## Getting started
 
-Push a branch with the following files:
+Push a clo/main forked branch with the following files:
 - Image.gz
 - dtbs.tar.xz
 - modules.tar.xz
