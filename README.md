@@ -11,11 +11,40 @@ Push a branch with the following files:
 
 Those can be obtained with:
 
-export PATH=$HOME/tools/arm-gnu-toolchain-13.2.Rel1-x86_64-aarch64-none-linux-gnu/bin:$PATH
-make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build defconfig
-make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build dtbs Image.gz modules
-make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build dtbs Image.gz modules_install INSTALL_MOD_PATH=./modules_dir 
+```
+Create a branch name with your username:
 
-cp build/arch/arm64/boot/Image.gz /path/to/repo/
-(cd arch/arm64/boot/)
-(cd modules_dir; find . | cpio -R +0:+0 -o -H newc | gzip --best > /path/to/repo/modules.cpio.gz)
+git clone https://git.codelinaro.org/linaro/qcomlt/ci/staging/manual-test
+cd manual-test
+git checkout origin/master -b myusername/test-vx.x.x
+```
+
+```
+cd /path/to/kernel
+export PATH=$HOME/tools/arm-gnu-toolchain-13.2.Rel1-x86_64-aarch64-none-linux-gnu/bin:$PATH
+
+make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build defconfig
+make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build dtbs Image.gz
+make ARCH=arm64 CROSS_COMPILE=aarch64-none-linux-gnu- O=build modules modules_install INSTALL_MOD_PATH=./modules
+
+cp build/arch/arm64/boot/Image.gz /path/to/manual-test/
+
+(mkdir build/dtbs; cd build/arch/arm64/boot/dts; cp */*.dtb ../../../../dtbs)
+(cd build; tar cfJ ../dtbs.tar.xz dtbs)
+cp dtbs.tar.xz /path/to/repo/
+
+(cd build; tar cfJ ../modules.tar.xz modules)
+cp modules.tar.xz /path/to/repo/
+
+rm -fr build/modules modules.tar.xz build/dtbs dtbs.tar.xz
+```
+
+then:
+
+```
+cd /path/to/manual-test/
+git commit -a -s -m "Test Kernel build"
+git push origin myusername/test-vx.x.x
+```
+
+When test has finished, you can delete the branch or continue pushing over it.
